@@ -1,0 +1,865 @@
+/* =========================================
+   LINGOTIVA — PREMIUM LANDING PAGE
+   Main stylesheet
+========================================= */
+
+/* 01. TYPOGRAPHY AND DESIGN VARIABLES */
+
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap");
+
+:root {
+  --navy: #172b4d;
+  --green: #a5d65e;
+  --green-dark: #7daa3d;
+  --white: #ffffff;
+  --background: #f5f7f4;
+  --grey: #e6eae5;
+  --muted: #7b8796;
+  --accent: #f2b66d;
+
+  --font-body: "DM Sans", sans-serif;
+  --font-heading: "Manrope", sans-serif;
+}
+
+/* 02. RESET */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--navy);
+  background: var(--background);
+  min-width: 320px;
+}
+
+button,
+a {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--green-dark);
+  outline-offset: 4px;
+}
+
+/* 03. MAIN CONTAINER */
+
+.app {
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* 04. NAVIGATION BAR */
+
+.navbar {
+  width: 100%;
+  min-height: 88px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(255, 255, 255, 0.94);
+  border-bottom: 1px solid var(--grey);
+  position: relative;
+  z-index: 10;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  font-family: var(--font-heading);
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -0.8px;
+  white-space: nowrap;
+}
+
+.brand-mark {
+  width: 39px;
+  height: 39px;
+  display: grid;
+  place-items: center;
+  background: var(--navy);
+  color: var(--green);
+  border-radius: 12px;
+  font-size: 22px;
+}
+
+.brand-dot {
+  color: var(--green-dark);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+
+.nav-links a {
+  font-size: 13px;
+  font-weight: 600;
+  color: #536176;
+  transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: var(--green-dark);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.login-button {
+  border: none;
+  background: transparent;
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.signup-button {
+  border: none;
+  background: var(--navy);
+  color: white;
+  padding: 13px 20px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.signup-button:hover {
+  background: #29466f;
+  transform: translateY(-2px);
+}
+
+.signup-button span {
+  color: var(--green);
+  margin-left: 8px;
+  font-size: 16px;
+}
+
+/* 05. HERO SECTION */
+
+.hero-section {
+  width: 100%;
+  max-width: 1440px;
+  min-height: 630px;
+  margin: 0 auto;
+  padding: 85px 9% 75px;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: 45px;
+}
+
+.hero-content {
+  max-width: 600px;
+  position: relative;
+  z-index: 2;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--green-dark);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2.3px;
+  margin-bottom: 25px;
+}
+
+.eyebrow-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 0 5px #a5d65e25;
+}
+
+.hero-content h1 {
+  font-family: var(--font-heading);
+  color: var(--navy);
+  font-size: clamp(44px, 5.2vw, 70px);
+  line-height: 1.13;
+  font-weight: 800;
+  letter-spacing: -3.8px;
+}
+
+.hero-content h1 span {
+  color: var(--green-dark);
+}
+
+.hero-description {
+  max-width: 490px;
+  margin-top: 25px;
+  color: #69778a;
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.hero-buttons {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 25px;
+  margin-top: 34px;
+}
+
+.primary-cta {
+  min-height: 49px;
+  padding: 0 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  background: var(--navy);
+  color: var(--white);
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  transition: all 0.2s ease;
+}
+
+.primary-cta:hover {
+  background: #29466f;
+  transform: translateY(-3px);
+  box-shadow: 0 9px 20px #172b4d20;
+}
+
+.primary-cta span {
+  color: var(--green);
+  font-size: 17px;
+}
+
+.secondary-cta {
+  font-size: 12px;
+  font-weight: 700;
+  color: #52637a;
+  transition: color 0.2s ease;
+}
+
+.secondary-cta:hover {
+  color: var(--green-dark);
+}
+
+.secondary-cta span {
+  margin-left: 7px;
+}
+
+.hero-note {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 38px;
+  color: #7b8796;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.hero-note span {
+  color: var(--green-dark);
+  font-size: 17px;
+}
+
+/* 06. HERO VISUAL */
+
+.hero-visual {
+  min-height: 440px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.visual-glow {
+  position: absolute;
+  width: 370px;
+  height: 370px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #c7e8a0 0%, #e5efd9 48%, transparent 72%);
+  opacity: 0.85;
+}
+
+.globe-card {
+  position: relative;
+  z-index: 2;
+  width: 310px;
+  height: 345px;
+  padding: 22px;
+  background: white;
+  border: 1px solid #e6eae5;
+  border-radius: 23px;
+  box-shadow: 0 25px 65px #172b4d12;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transform: rotate(-3deg);
+}
+
+.globe-top {
+  display: flex;
+  justify-content: space-between;
+  color: #82916f;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.globe-top span:last-child {
+  color: var(--green-dark);
+  font-size: 17px;
+}
+
+.globe {
+  width: 195px;
+  height: 195px;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #d9f3b9, #9bcf63);
+  box-shadow:
+    inset -15px -18px 30px #5b943a22,
+    0 15px 30px #82b84b25;
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.globe-emoji {
+  font-size: 128px;
+  filter: drop-shadow(0 8px 8px #172b4d18);
+  z-index: 2;
+}
+
+.globe-lines {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border: 1px solid #ffffff55;
+  border-radius: 50%;
+  transform: scaleX(0.45);
+}
+
+.globe-bottom {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #68778a;
+}
+
+.globe-bottom strong {
+  color: var(--navy);
+}
+
+.orbit {
+  position: absolute;
+  border: 1px solid #a5d65e70;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.orbit-one {
+  width: 420px;
+  height: 230px;
+  transform: rotate(-35deg);
+}
+
+.orbit-two {
+  width: 350px;
+  height: 410px;
+  transform: rotate(30deg);
+  border-color: #172b4d15;
+}
+
+/* 07. FLOATING LANGUAGE CARDS */
+
+.floating-card {
+  position: absolute;
+  z-index: 4;
+  min-width: 155px;
+  padding: 13px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: white;
+  border: 1px solid #e8ece7;
+  border-radius: 12px;
+  box-shadow: 0 12px 30px #172b4d14;
+}
+
+.floating-icon {
+  font-size: 26px;
+}
+
+.floating-card div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.floating-card strong {
+  font-size: 12px;
+  color: var(--navy);
+}
+
+.floating-card small {
+  color: var(--muted);
+  font-size: 9px;
+}
+
+.floating-top {
+  top: 65px;
+  right: -5px;
+  transform: rotate(4deg);
+}
+
+.floating-bottom {
+  bottom: 65px;
+  left: -5px;
+  transform: rotate(-4deg);
+}
+
+/* 08. LANGUAGE SECTION */
+
+.languages-section {
+  width: 100%;
+  background: white;
+  padding: 85px 9%;
+}
+
+.section-heading {
+  max-width: 1200px;
+  margin: 0 auto 36px;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.section-label {
+  display: block;
+  color: var(--green-dark);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+}
+
+.section-heading h2,
+.method-section h2 {
+  font-family: var(--font-heading);
+  color: var(--navy);
+  font-size: clamp(28px, 3vw, 37px);
+  font-weight: 800;
+  letter-spacing: -1.5px;
+}
+
+.section-heading p,
+.method-section > p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+  margin-top: 11px;
+}
+
+.language-count {
+  color: #8793a1;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  padding-bottom: 5px;
+}
+
+.language-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 17px;
+}
+
+.language-card {
+  width: 100%;
+  min-height: 112px;
+  padding: 19px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  background: #fafbf9;
+  border: 1px solid var(--grey);
+  border-radius: 12px;
+  color: var(--navy);
+  position: relative;
+  transition: all 0.25s ease;
+}
+
+.language-card:hover {
+  transform: translateY(-4px);
+  border-color: #b5d68d;
+  box-shadow: 0 12px 25px #172b4d0c;
+}
+
+.language-card.selected {
+  background: #f4f9ed;
+  border: 1.5px solid var(--green-dark);
+  box-shadow: 0 8px 22px #a5d65e18;
+}
+
+.language-flag {
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: white;
+  border-radius: 11px;
+  font-size: 24px;
+  box-shadow: 0 2px 8px #172b4d0a;
+}
+
+.language-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.language-info strong {
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.language-info small {
+  color: var(--muted);
+  font-size: 9px;
+  line-height: 1.4;
+}
+
+.language-level {
+  display: none;
+}
+
+.language-arrow {
+  margin-left: auto;
+  color: #8ba45e;
+  font-size: 17px;
+  align-self: flex-start;
+}
+
+.selection-note {
+  max-width: 1200px;
+  margin: 23px auto 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.selection-note strong {
+  color: var(--navy);
+}
+
+/* 09. LEARNING METHOD */
+
+.method-section {
+  padding: 95px 9%;
+  text-align: center;
+  background: var(--background);
+}
+
+.method-section > p {
+  max-width: 510px;
+  margin: 14px auto 0;
+}
+
+.method-points {
+  max-width: 920px;
+  margin: 52px auto 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  text-align: left;
+}
+
+.method-points > div {
+  padding: 27px;
+  background: white;
+  border: 1px solid var(--grey);
+  border-radius: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  transition: transform 0.2s ease;
+}
+
+.method-points > div:hover {
+  transform: translateY(-4px);
+}
+
+.method-points > div > span {
+  width: 35px;
+  height: 35px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: #eef5e5;
+  color: var(--green-dark);
+  font-size: 11px;
+  font-weight: 800;
+  margin-bottom: 9px;
+}
+
+.method-points strong {
+  font-family: var(--font-heading);
+  font-size: 17px;
+}
+
+.method-points small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+/* 10. FOOTER */
+
+.footer {
+  padding: 36px 9%;
+  background: var(--navy);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.footer .brand {
+  color: white;
+  font-size: 18px;
+}
+
+.footer .brand-mark {
+  background: #ffffff18;
+}
+
+.footer .brand-dot {
+  color: var(--green);
+}
+
+.footer p {
+  color: #c2cbd8;
+  font-size: 12px;
+}
+
+.footer > span {
+  color: #aebbd0;
+  font-size: 10px;
+}
+
+/* =========================================
+   11. TABLET RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1050px) {
+  .navbar {
+    padding: 0 5%;
+  }
+
+  .hero-section {
+    padding-left: 6%;
+    padding-right: 6%;
+    gap: 20px;
+  }
+
+  .hero-content h1 {
+    font-size: 53px;
+  }
+
+  .hero-visual {
+    transform: scale(0.88);
+  }
+
+  .languages-section,
+  .method-section {
+    padding-left: 6%;
+    padding-right: 6%;
+  }
+
+  .language-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .language-level {
+    display: none;
+  }
+}
+
+/* =========================================
+   12. MOBILE RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 700px) {
+  .navbar {
+    min-height: 72px;
+    padding: 0 5%;
+  }
+
+  .brand {
+    font-size: 18px;
+  }
+
+  .brand-mark {
+    width: 35px;
+    height: 35px;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .nav-actions {
+    gap: 12px;
+  }
+
+  .login-button {
+    font-size: 11px;
+  }
+
+  .signup-button {
+    padding: 11px 13px;
+    font-size: 10px;
+  }
+
+  .hero-section {
+    padding: 65px 7% 55px;
+    grid-template-columns: 1fr;
+    gap: 25px;
+    text-align: center;
+  }
+
+  .hero-content {
+    margin: 0 auto;
+  }
+
+  .eyebrow,
+  .hero-note {
+    justify-content: center;
+  }
+
+  .hero-content h1 {
+    font-size: clamp(42px, 10vw, 57px);
+    letter-spacing: -2.5px;
+  }
+
+  .hero-description {
+    margin-left: auto;
+    margin-right: auto;
+    font-size: 13px;
+  }
+
+  .hero-buttons {
+    justify-content: center;
+    gap: 17px;
+  }
+
+  .hero-visual {
+    min-height: 350px;
+    transform: scale(0.88);
+    margin-top: -10px;
+  }
+
+  .languages-section {
+    padding: 65px 7%;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    margin-bottom: 27px;
+  }
+
+  .section-heading h2,
+  .method-section h2 {
+    font-size: 30px;
+  }
+
+  .language-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .language-card {
+    min-height: 90px;
+  }
+
+  .method-section {
+    padding: 70px 7%;
+  }
+
+  .method-points {
+    grid-template-columns: 1fr;
+    margin-top: 35px;
+  }
+
+  .footer {
+    padding: 32px 7%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 17px;
+  }
+}
+
+/* =========================================
+   13. SMALL MOBILE SCREENS
+========================================= */
+
+@media (max-width: 380px) {
+  .hero-content h1 {
+    font-size: 38px;
+  }
+
+  .hero-visual {
+    transform: scale(0.75);
+    margin: -30px -20px;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+  }
+
+  .secondary-cta {
+    padding: 8px;
+  }
+
+  .language-card {
+    padding: 15px 12px;
+  }
+}
