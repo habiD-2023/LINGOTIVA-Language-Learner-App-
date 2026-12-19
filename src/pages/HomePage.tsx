@@ -5,12 +5,14 @@ interface HomePageProps {
   selectedLanguage: string;
   onLanguageSelect: (language: string) => void;
   onStart: () => void;
+  onLogin: () => void;
 }
 
 function HomePage({
   selectedLanguage,
   onLanguageSelect,
   onStart,
+  onLogin,
 }: HomePageProps) {
   return (
     <main className="app">
@@ -29,7 +31,9 @@ function HomePage({
         </nav>
 
         <div className="nav-actions">
-          <button className="login-button">Log in</button>
+          <button className="login-button" onClick={onLogin}>
+            Log in
+          </button>
           <button className="signup-button" onClick={onStart}>
             Get started <span>↗</span>
           </button>

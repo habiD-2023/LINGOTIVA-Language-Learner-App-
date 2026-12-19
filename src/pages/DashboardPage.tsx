@@ -12,6 +12,8 @@ interface DashboardPageProps {
   level: string;
   goal: string;
   onExit: () => void;
+  userName: string;
+  userEmail: string;
 }
 
 function getCEFRLevel(level: string) {
@@ -25,7 +27,14 @@ function getCEFRLevel(level: string) {
   return levelMap[level] || "A1 – A2";
 }
 
-function DashboardPage({ language, level, goal, onExit }: DashboardPageProps) {
+function DashboardPage({
+  language,
+  level,
+  goal,
+  onExit,
+  userName,
+  userEmail,
+}: DashboardPageProps) {
   const [activeTab, setActiveTab] = useState("Dashboard");
   const [selectedCourse, setSelectedCourse] = useState<string | null>(null);
   const [startedCourses, setStartedCourses] = useState<string[]>([]);
@@ -52,10 +61,16 @@ function DashboardPage({ language, level, goal, onExit }: DashboardPageProps) {
 
   return (
     <main className="dashboard">
-      <Sidebar activeTab={activeTab} onTabChange={changeTab} onExit={onExit} />
+      <Sidebar
+        activeTab={activeTab}
+        onTabChange={changeTab}
+        onExit={onExit}
+        userName={userName}
+        userEmail={userEmail}
+      />
 
       <section className="dashboard-main">
-        <DashboardHeader title={activeTab} />
+        <DashboardHeader title={activeTab} userName={userName} />
 
         {activeTab === "Dashboard" && (
           <>

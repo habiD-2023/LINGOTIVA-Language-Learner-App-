@@ -1,8 +1,9 @@
 interface DashboardHeaderProps {
   title: string;
+  userName: string;
 }
 
-function DashboardHeader({ title }: DashboardHeaderProps) {
+function DashboardHeader({ title, userName }: DashboardHeaderProps) {
   return (
     <header className="dashboard-topbar">
       <div>
@@ -10,7 +11,7 @@ function DashboardHeader({ title }: DashboardHeaderProps) {
         <h2>{title}</h2>
       </div>
 
-      <span className="guest-badge">● Guest mode</span>
+      <span className="guest-badge">● {userName}</span>
     </header>
   );
 }

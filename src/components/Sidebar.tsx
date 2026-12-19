@@ -2,6 +2,8 @@ interface SidebarProps {
   activeTab: string;
   onTabChange: (tab: string) => void;
   onExit: () => void;
+  userName: string;
+  userEmail: string;
 }
 
 const navigation = [
@@ -12,7 +14,20 @@ const navigation = [
   { name: "My Progress", icon: "↗" },
 ];
 
-function Sidebar({ activeTab, onTabChange, onExit }: SidebarProps) {
+function Sidebar({
+  activeTab,
+  onTabChange,
+  onExit,
+  userName,
+  userEmail,
+}: SidebarProps) {
+  const initials = userName
+    .split(" ")
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0].toUpperCase())
+    .join("");
+
   return (
     <aside className="dashboard-sidebar">
       <a
@@ -20,7 +35,7 @@ function Sidebar({ activeTab, onTabChange, onExit }: SidebarProps) {
         href="#"
         onClick={(event) => {
           event.preventDefault();
-          onExit();
+          onTabChange("Dashboard");
         }}
       >
         <span className="brand-mark">L</span>
@@ -48,15 +63,16 @@ function Sidebar({ activeTab, onTabChange, onExit }: SidebarProps) {
 
       <div className="sidebar-bottom">
         <div className="guest-profile">
-          <div className="guest-avatar">G</div>
+          <div className="guest-avatar">{initials || "L"}</div>
+
           <div>
-            <strong>Guest learner</strong>
-            <small>Free account</small>
+            <strong>{userName}</strong>
+            <small>{userEmail}</small>
           </div>
         </div>
 
         <button className="dashboard-exit" onClick={onExit}>
-          ← Back to homepage
+          ↗ Log out
         </button>
       </div>
     </aside>
